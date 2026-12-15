@@ -404,7 +404,7 @@ h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"><span id="bildirimYazi"></span><button type="button" id="geriAlBtn" hidden>Geri al</button></div>
 
 <script>
-const SURUM='2026-12-15a';
+const SURUM='2026-12-15b';
 const API='https://lnrrgirozxjzchluftgy.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_quZTADUpRt-vhPR0kRFf7g__OULYcrf';
 const KATEGORI={
@@ -908,6 +908,9 @@ function yilCokCiz(yilL,topL){
     islOzetSatir(O,secilebilir?id:undefined,ad,kurus(y.gelir),kurus(y.gider),yil+': gelir '+tl(kurus(y.gelir)/100)+' · gider '+tl(kurus(y.gider)/100)+'  —  Kasada kalan '+isaretli(tn/100))};
   isletmeler.forEach(function(i){satir(i.id,i.ad,true)});
   if(topL.some(function(x){return !x.isletme_id}))satir(null,'İşletme seçilmemiş',false);
+  const top=function(l,k){return l.reduce(function(t,x){return t+kurus(x[k])},0)};
+  const yg=top(yilL,'gelir'),yc=top(yilL,'gider'),tn=top(topL,'gelir')-top(topL,'gider');
+  islOzetSatir(O,undefined,yil+' toplam',yg,yc,yil+': gelir '+tl(yg/100)+' · gider '+tl(yc/100)+'  —  Kasada kalan '+isaretli(tn/100));O.lastChild.classList.add('toplam');
   const n=document.createElement('div');n.className='ozet-not';n.textContent='Aylık tablo için bir işletmeye dokun.';O.appendChild(n);
 }
 
