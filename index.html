@@ -95,6 +95,9 @@ h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
 .isl-oz .ust-s{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .isl-oz .ad-s{font-weight:650;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .isl-oz .net-s{font-weight:700;font-size:18px;white-space:nowrap}
+.isl-oz.toplam{cursor:default;border-top:1.5px solid var(--ink,#1d1b17)!important;margin-top:2px}
+.isl-oz.toplam .ad-s{font-size:15px;text-transform:none}
+.isl-oz.toplam .net-s{font-size:20px}
 .isl-oz .alt-s{font-size:13px;color:var(--muted);margin-top:3px}
 .isl-oz .alt-s b{font-weight:600}
 .ozet-not{font-size:12px;color:var(--muted);margin-top:8px}
@@ -401,7 +404,7 @@ h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"><span id="bildirimYazi"></span><button type="button" id="geriAlBtn" hidden>Geri al</button></div>
 
 <script>
-const SURUM='2026-11-24e';
+const SURUM='2026-12-15a';
 const API='https://lnrrgirozxjzchluftgy.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_quZTADUpRt-vhPR0kRFf7g__OULYcrf';
 const KATEGORI={
@@ -876,7 +879,7 @@ function odemeDagCiz(){
     ust.appendChild(s1);ust.appendChild(s2);b.appendChild(ust);
     b.onclick=function(){filtreOd=filtreOd===o?null:o;ayCiz()};D.appendChild(b)});
 }
-/* tüm işletmeler: birleşik toplam yok, işletme işletme */
+/* tüm işletmeler: işletme işletme, en altta aylık toplam */
 function islOzetSatir(kap,id,ad,g,c,alt){
   const b=document.createElement('button');b.type='button';b.className='isl-oz';
   const u=document.createElement('div');u.className='ust-s';
@@ -893,6 +896,8 @@ function ozetCokCiz(){
   const m={};kayitlar.forEach(function(k){const i=k.isletme_id||'';m[i]=m[i]||{g:0,c:0};k.tur==='gelir'?m[i].g+=kurus(k.tutar):m[i].c+=kurus(k.tutar)});
   isletmeler.forEach(function(i){const x=m[i.id]||{g:0,c:0};islOzetSatir(O,i.id,i.ad,x.g,x.c)});
   if(m['']){islOzetSatir(O,undefined,'İşletme seçilmemiş',m[''].g,m[''].c)}
+  let tg=0,tc=0;Object.keys(m).forEach(function(i){tg+=m[i].g;tc+=m[i].c});
+  islOzetSatir(O,undefined,'Bu ay toplam',tg,tc);O.lastChild.classList.add('toplam');
   const n=document.createElement('div');n.className='ozet-not';n.textContent='İşletmeye dokununca sadece onun kayıtları açılır.';O.appendChild(n);
 }
 function yilCokCiz(yilL,topL){
